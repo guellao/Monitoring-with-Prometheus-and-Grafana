@@ -1,0 +1,13 @@
+- name: Deploy monitoring stack
+  hosts: all
+  become: true
+
+  roles:
+    - role: node_exporter
+      tags: node
+
+    - role: prometheus
+      tags: monitoring
+
+    - role: grafana
+      tags: dashboarding
